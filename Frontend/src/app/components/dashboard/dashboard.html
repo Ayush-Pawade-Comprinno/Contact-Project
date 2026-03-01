@@ -1,0 +1,64 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="#">My Contacts</a>
+    <div class="d-flex">
+      <button routerLink="/profile" class="btn btn-outline-light me-2">My Profile</button>
+      <button (click)="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Contact List ({{totalElements}})</h3>
+    <div>
+      <button (click)="deleteAllContacts()" class="btn btn-danger me-2" [disabled]="totalElements === 0">Delete All</button>
+      <button routerLink="/contact-form" class="btn btn-primary">+ Add Contact</button>
+    </div>
+  </div>
+
+  <!-- The Table -->
+  <div class="card shadow">
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let contact of contacts">
+            <td>{{ contact.firstName }}</td>
+            <td>{{ contact.lastName }}</td>
+            <td>{{ contact.email }}</td>
+            <td>{{ contact.phoneNumber }}</td>
+            <td>
+              <button [routerLink]="['/contact-form', contact.id]" class="btn btn-sm btn-warning me-2">Edit</button>
+              <button (click)="deleteContact(contact.id)" class="btn btn-sm btn-danger">Delete</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="contacts.length === 0">
+            <td colspan="5" class="text-center py-4">
+              No contacts found. Click "+ Add Contact" to create one.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-between align-items-center mt-3" *ngIf="totalPages > 1">
+    <button class="btn btn-secondary" (click)="changePage(-1)" [disabled]="currentPage === 0">Previous</button>
+    <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+    <button class="btn btn-secondary" (click)="changePage(1)" [disabled]="currentPage + 1 >= totalPages">Next</button>
+  </div>
+
+</div>
